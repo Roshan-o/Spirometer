@@ -151,7 +151,7 @@ After surgery, or while recovering from a lung illness, patients are asked to us
 
 \textbf{BreathNote} turns the ordinary incentive spirometer into a \textbf{digital spirometer} with \textbf{music integration} and \textbf{progress tracking}. A low-cost sensor added to the device measures each breath, and the breath itself plays calming music that grows richer as the patient breathes deeper and longer. This makes the exercise engaging and rewards the correct technique. Every session is recorded and shown on a personal dashboard, reminders prompt the patient to practise on time, and a progress report can be shared with the doctor.
 
-A working, low-cost prototype has been built and tested end to end, and the idea was submitted to the Seva First Innovation Challenge on behalf of IIIT Hyderabad. The next step is a hospital pilot with real patients.
+A working, low-cost prototype has been built and tested end to end, and in a listening survey most participants found its music harmonious. The idea was submitted to the Seva First Innovation Challenge on behalf of IIIT Hyderabad. The next step is a hospital pilot with real patients.
 
 % =====================================================================
 \section{What is a Spirometer?}
@@ -320,6 +320,7 @@ After surgery, pain and medicines make patients breathe in small, shallow breath
 
 \textbf{Note:}
 \begin{itemize}
+  \item \textbf{The balls show airflow, not lung volume.} They show how fast air is flowing into the lungs (the inspiratory airflow); they do not directly measure the volume of air the patient breathes in. This is why the doctor looks not only at how high the balls rise, but also at how long the patient can keep them up.
   \item Posture, mouthpiece seal, technique, pain and the illness itself all change how high the balls go.
   \item \textbf{There is no single ``normal'' reading.} The right target depends on the patient's age, sex, medical conditions and the reason for using the device. The doctor uses these to set the patient's goal \cite{verywell}.
 \end{itemize}
@@ -423,7 +424,7 @@ These patients are advised to use the device several times a day, typically \tex
   \item \textbf{Improve patient motivation} so that users perform the breathing exercises consistently and adhere to their therapy.
   \item \textbf{Digitise the conventional incentive spirometer} by capturing the patient's breathing effort in real time.
   \item \textbf{Enable personalised progress tracking} by recording every exercise session, allowing users and healthcare professionals to monitor improvement over time.
-  \item \textbf{Create a more enjoyable rehabilitation experience} by integrating adaptive music, based on Carnatic swaras, as positive feedback during the breathing exercises. Music is already used inside medical devices as a live reward: MedRhythms for walking rehabilitation, the Pacifier Activated Lullaby for newborn feeding, Lenire for tinnitus and Sensate for stress. Music also lowers anxiety and pain around surgery \cite{kuhlmann} and reduces stress \cite{dewitte}.
+  \item \textbf{Create a more enjoyable rehabilitation experience} by integrating adaptive music as positive feedback during the breathing exercises. Music is already used inside medical devices as a live reward: MedRhythms for walking rehabilitation, the Pacifier Activated Lullaby for newborn feeding, Lenire for tinnitus and Sensate for stress. Music also lowers anxiety and pain around surgery \cite{kuhlmann} and reduces stress \cite{dewitte}.
   \item \textbf{Make the breath control the music.} A study of music biofeedback found that music changed breathing \emph{only} when it responded to the user's breath; music played in the background had no effect \cite{bhandari}. So the patient's breath must play the music, not just switch it on.
 \end{itemize}
 
@@ -446,6 +447,54 @@ Today's incentive spirometry has the following challenges:
 \end{itemize}
 
 % =====================================================================
+\section{Current Research}
+\label{sec:research}
+
+Before designing BreathNote, we studied what has already been done in two areas. First, we looked at devices that add music or games to the incentive spirometer. Second, we looked at research on how music affects breathing. This helped us see what already exists, what has worked and what is still missing.
+
+\subsection{Music and incentive spirometry: what already exists}
+\label{sec:research-devices}
+
+Several groups have tried to make the incentive spirometer more engaging. We found four main kinds of work.
+
+\textbf{Musical spirometer patent.} A US patent describes an ``incentive spirometer and musical instrument'' \cite{grabber}. The device is a tube with ribs and grooves on the inside. When the user breathes through it and the airflow is inside a set range, the air passing over the ribs makes a single musical tone. When the airflow is outside this range, the device stays silent. The user changes the strength of the breath until the tone sounds, and then holds the airflow steady to keep it sounding. This idea is close to ours, because sound is used as the reward for the correct breath. However, it exists only as a patent, and we found no study in which it was tested on patients. It also plays only one fixed tone, with no melody or harmony, and it records nothing about the exercise.
+
+\textbf{Jamboxx and incentive spirometry.} Jamboxx is a breath-controlled electronic music instrument, played a little like a harmonica, which can also run spirometry games. Its maker, My Music Machines Inc., registered three clinical trials to test it as a breathing-therapy device: one for people with spinal cord injury, one for children with cystic fibrosis, and one for lung collapse (atelectasis) after surgery \cite{jamboxx}. Two of these trials were withdrawn, and the third was stopped early. No results have been published. So there is still no clinical evidence on whether breath-controlled music of this kind helps patients.
+
+\textbf{Gamified digital spirometers.} Many recent projects add electronics to the incentive spirometer so that patients use it more often. Burns and colleagues built an add-on device that fits onto a common incentive spirometer, detects every breath automatically and can also act as a real-time controller for a video game \cite{burns}. A randomised trial (ZEPHYRx) is comparing a gamified spirometer system with a standard incentive spirometer \cite{zephyrx}. A reminder device (SpiroTimer) attached to the spirometer increased how often patients used it after heart surgery \cite{eltorai2019}. These systems use apps, screens, games and reminders, but none of them uses music as feedback. The patient must also look at a screen to receive the reward, which is difficult for a tired patient lying in a hospital bed.
+
+\textbf{The Fizzyo project.} Fizzyo was a UK research project for children and young people with cystic fibrosis, who must do chest physiotherapy (airway clearance) every day \cite{fizzyo}. A sensor was placed inside the child's usual physiotherapy device, and the child's breath was used to control video games. The aim was to make daily physiotherapy more fun and to record how often it was actually done. The project shows how breath-controlled feedback can make breathing therapy more engaging. However, it does not use an incentive spirometer, and the reward is a game on a screen rather than music.
+
+\Needspace{5\baselineskip}
+\noindent\fcolorbox{blue!60!black}{blue!5}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+\textbf{\textcolor{blue!60!black}{Research gap}}\\[3pt]
+Existing systems use games, apps and screens to motivate patients. No published clinical study combines a standard 3-ball incentive spirometer with \textbf{real-time music that is controlled by the patient's breath}.}}
+
+\subsection{Music and breathing: what studies show}
+\label{sec:research-breathing}
+
+A second group of studies looks at how music affects breathing itself.
+
+\textbf{Music pulls the breath (entrainment).} Haas and colleagues found that when people listen to music, their breathing tends to fall into step with the rhythm of the music \cite{haas}. This effect is called \emph{entrainment}. It shows that music does not only change our mood; it can also guide the timing of our breath.
+
+\textbf{Tempo changes the body.} Bernardi and colleagues played music at different speeds to musicians and non-musicians and measured their breathing, heart rate and blood pressure \cite{bernardi}. Fast music made people breathe faster and raised their heart rate and blood pressure, while slow music had a relaxing effect. A short \textbf{silence} between two pieces of music relaxed people the most, even more than before the music started. This tells us that slow, calm sound suits relaxed, deep breathing better than fast, exciting music.
+
+\textbf{Breath-responsive music works best.} Bhandari and colleagues compared music that responds to the user's breath with the same music played in the background \cite{bhandari}. Only the breath-responsive music slowed down breathing; background music alone had no effect. This study is described in detail in the Literature Review Summary (Section~\ref{sec:litreview}). It is the main reason why, in BreathNote, the patient's breath controls the music.
+
+\textbf{Music-guided breathing (RESPeRATE).} RESPeRATE is a commercial device that senses the user's breathing and plays musical tones that guide the user to breathe more slowly. It is used to help lower high blood pressure. A review of eight trials with 494 adults found that it lowered blood pressure only a little, by about 4\,mmHg (systolic). When the trials linked to the manufacturer were removed, no clear effect remained \cite{mahtani}. So musical guidance of breathing can help, but its benefits so far are modest, and independent studies are important.
+
+\textbf{Music in pulmonary rehabilitation.} Singing and playing the harmonica are used in rehabilitation for people with long-term lung disease such as COPD, because both need long, controlled breaths. A Cochrane review of three trials with 112 people found that singing is safe and improves physical quality of life, although it did not clearly reduce breathlessness \cite{mcnamara}. For the harmonica, an early study found no extra benefit over normal rehabilitation \cite{alexander}. A later 12-week pilot study found stronger breathing muscles and a longer walking distance after harmonica training \cite{hart}. These results are promising, but they come from small studies.
+
+\textbf{Music in the intensive care unit.} Chlan and colleagues studied 373 patients on breathing machines (ventilators) in intensive care \cite{chlan}. Patients who listened to music of their own choice had \textbf{less anxiety} and needed \textbf{fewer sedative drugs} than patients who received usual care. This shows that music can help even very ill patients whose breathing is supported by a machine.
+
+\textbf{Key takeaway.} Taken together, these studies show that music can \textbf{improve breath control}, \textbf{reduce anxiety}, \textbf{increase motivation} and \textbf{encourage slow, deep breaths}. These are exactly the goals of incentive spirometry.
+
+\Needspace{6\baselineskip}
+\noindent\fcolorbox{blue!60!black}{blue!5}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+\textbf{\textcolor{blue!60!black}{Research gap}}\\[3pt]
+Studies have looked at music and breathing, or at incentive spirometers, but separately. No published work adds real-time music feedback to a standard 3-ball incentive spirometer, especially using \textbf{Indian swaras} and a \textbf{harmony that builds up with the breath}. BreathNote is designed to fill this gap, as described in the next section.}}
+
+% =====================================================================
 \section{Proposed Solution}
 \label{sec:solution}
 
@@ -453,7 +502,7 @@ BreathNote turns the ordinary 3-ball incentive spirometer into a \textbf{smart, 
 
 \begin{itemize}
   \item \textbf{Personalised dashboard:} tracks the patient's daily breathing exercises, breathing strength, hold time, progress and full therapy history.
-  \item \textbf{Adaptive Carnatic music integration:} the music changes with the patient's breathing performance. Stronger and longer breaths build richer music, which improves motivation and reduces monotony.
+  \item \textbf{Adaptive music integration:} the music changes with the patient's breathing performance. Stronger and longer breaths build richer music, which improves motivation and reduces monotony.
   \item \textbf{Reminders and notifications:} the patient sets reminders for the days and times of their exercises and receives a notification when each session is due, so no exercise is missed.
   \item \textbf{Progress reports:} the patient can download a progress report at any time and share it with the doctor. \emph{Future enhancement:} weekly rehabilitation and compliance reports will be sent automatically to the prescribing doctor.
   \item \textbf{Digital rehabilitation platform:} provides personalised feedback, performance insights and guided respiratory therapy for better patient outcomes.
@@ -485,7 +534,7 @@ BreathNote turns the ordinary 3-ball incentive spirometer into a \textbf{smart, 
 
 \begin{enumerate}
   \item \textbf{The breath plays the music.} The music is not in the background. The breath controls the pitch, the clarity (noise to note) and the harmony. Research shows that music changes breathing only when it responds to the user \cite{bhandari}.
-  \item \textbf{Harmony that builds with effort.} Each ball that reaches the top leaves its note sounding. The chord grows from one note to two to three. The patient \emph{hears} their progress during each breath. To our knowledge, breath-driven harmony of this kind has not been built into an incentive spirometer before.
+  \item \textbf{Harmony that builds with effort.} Each ball that reaches the top leaves its note sounding. The chord grows from one note to two to three. The patient \emph{hears} their progress during each breath. To our knowledge, breath-driven harmony of this kind has not been built into an incentive spirometer before (Section~\ref{sec:research}).
   \item \textbf{Notes chosen from Indian music and acoustics.} Ga, Pa and \Sah{} are tuned in just intonation (5:4, 3:2, 2:1) from a reference Sa, the way a tanpura is tuned. They are the notes of the natural harmonic series of Sa, so they sound consonant and calming (Section~\ref{sec:music}).
   \item \textbf{It rewards good technique.} The music climbs only with stronger effort and keeps sounding only while the breath is held. This encourages the slow, sustained breath that doctors want.
   \item \textbf{It records and reports every breath.} Sessions and repetitions are saved; reminders and a PDF report connect the patient to the doctor.
@@ -1362,7 +1411,7 @@ Pa   & Panchama               & 3/2   & 392.45\,Hz & Reached by ball 2 (Medium) 
     \item \textbf{G2 -- Sadharana Gandhara} (middle);
     \item \textbf{G3 -- Antara Gandhara} (highest).
   \end{itemize}
-  \item A \emph{swarasthana} is the fixed pitch position of a swara. There are 12 distinct positions, but Carnatic music gives them 16 names, because some positions share a name (for example R2 = G1).
+  \item A \emph{swarasthana} is the fixed pitch position of a swara. There are 12 distinct positions, but they are given 16 names, because some positions share a name (for example R2 = G1).
   \item Choosing a different position of a swara \textbf{changes the character of the raga}.
 \end{itemize}
 
@@ -1471,7 +1520,7 @@ Ga and upper Sa            & 8: 5 & Consonant; sweet \\
   \item By contrast, Ri would sit very close below Ga (a ratio of 10:9), so its vibrations would clash with Ga and give a rough sound. This is one reason we did not use Ri.
 \end{itemize}
 
-\textbf{Harmony in Indian music.} Carnatic music is mainly melodic; it does not use chords the way Western music does. But harmony is always present: the \textbf{tanpura drone} plays Sa and Pa continuously, and every swara is sung \emph{against} this drone. Musicians tune by listening for the swara to ``lock'' with the drone, which is exactly the consonance described above. The tanpura's special bridge (\emph{jivari}) brings out its overtones so strongly that musicians can hear a Ga sounding inside the drone by itself, often called the \emph{swayambhu} (self-born) gandharam. BreathNote uses the same tuning idea: Ga, Pa and \Sah{} are tuned exactly from Sa, so they lock together the way swaras lock with a tanpura. To keep the sound simple and clear, Sa itself is not played; it is used only as the reference pitch.
+\textbf{Harmony in Indian music.} Indian classical music is mainly melodic; it does not use chords the way Western music does. But harmony is always present: the \textbf{tanpura drone} plays Sa and Pa continuously, and every swara is sung \emph{against} this drone. Musicians tune by listening for the swara to ``lock'' with the drone, which is exactly the consonance described above. The tanpura's special bridge (\emph{jivari}) brings out its overtones so strongly that musicians can hear a Ga sounding inside the drone by itself, often called the \emph{swayambhu} (self-born) gandharam. BreathNote uses the same tuning idea: Ga, Pa and \Sah{} are tuned exactly from Sa, so they lock together the way swaras lock with a tanpura. To keep the sound simple and clear, Sa itself is not played; it is used only as the reference pitch.
 
 \textbf{The chord we build.} Ga, Pa and \Sah{} are, in Western terms, the three notes of a \textbf{major chord} (in C major: E, G and C). It is one of the most stable and consonant chords in music.
 
@@ -1554,7 +1603,7 @@ Effort drops       & falls back         & Notes fade in reverse as balls fall; s
   \item \textbf{From open to complete.} Ga alone is a single bright note. Adding Pa makes a stable two-note harmony. Adding \Sah{} completes the chord Ga\,+\,Pa\,+\,\Sah, the notes of a major chord. The music moves from \emph{start} to \emph{stable} to \emph{complete}, like a small musical story on each breath, ending in resolution at Sa.
   \item \textbf{Why not start at Sa?} Sa is the reference pitch from which all the notes are calculated, and we chose not to play it. Starting at Ga gives a clearly bright, positive note as the first reward, and Sa returns only at the very top as \Sah, marking that the goal is complete.
   \item \textbf{From noise to note.} Below the first goal, the sound is breath noise that slowly focuses into Ga. Noise means ``not yet''; a clear note means ``achieved''. This follows music-biofeedback research, where noise mixed into music signalled incorrect breathing and clean music rewarded correct breathing \cite{bhandari}.
-  \item \textbf{Smooth glides like gamakas.} The pitch glides continuously between swaras on a musical (logarithmic) scale, inspired by the gamakas of Carnatic music and by our earlier Gamaka Slider (Section~\ref{sec:gamaka}). Near the top of each ball the pitch holds the exact swara (10\% of the travel), so a breath held there is heard as a clean Ga, Pa or \Sah.
+  \item \textbf{Smooth glides like gamakas.} The pitch glides continuously between swaras on a musical (logarithmic) scale, inspired by gamakas (the smooth slides between notes) and by our earlier Gamaka Slider (Section~\ref{sec:gamaka}). Near the top of each ball the pitch holds the exact swara (10\% of the travel), so a breath held there is heard as a clean Ga, Pa or \Sah.
 \end{enumerate}
 
 \Needspace{9\baselineskip}
@@ -1565,7 +1614,7 @@ Effort drops       & falls back         & Notes fade in reverse as balls fall; s
   \item Gamakas are the \textbf{ornaments} of Indian music.
   \item Instead of jumping straight from one note to the next, the voice moves with \textbf{smooth curves, slides and gentle oscillations}.
   \item Gamakas make the change between notes smooth and expressive, and give each raga its special character; a raga is incomplete without them.
-  \item Carnatic music uses heavier ornamentation than Hindustani music. Sa and Pa are sung without gamakas, because they are fixed notes.
+  \item Sa and Pa are sung without gamakas, because they are fixed notes.
 \end{itemize}
 
 \Needspace{5\baselineskip}
@@ -1649,7 +1698,7 @@ This section explains how music is linked to health, why we chose only Ga, Pa an
 \subsubsection{Bhopali and Shivaranjini: why our Ga is the bright Ga}
 \textbf{Two ragas, one difference}
 \begin{itemize}
-  \item \textbf{Bhopali} (called \textbf{Mohanam} in Carnatic music): S R2 \textbf{G3} P D2 -- bright, happy and peaceful.
+  \item \textbf{Bhopali} (also called \textbf{Mohanam}): S R2 \textbf{G3} P D2 -- bright, happy and peaceful.
   \item \textbf{Shivaranjini}: S R2 \textbf{G2} P D2 -- dark, sad and full of longing.
   \item The \textbf{only difference is Ga}: the higher Ga (G3) makes the raga bright, and the lower Ga (G2) makes it sad.
 \end{itemize}
@@ -1680,7 +1729,7 @@ This section explains how music is linked to health, why we chose only Ga, Pa an
 \textbf{What is the Ganapati raga?}
 \begin{itemize}
   \item Most ragas use five, six or seven swaras. Ragas with only three or four swaras are very rare.
-  \item The great Carnatic musician \textbf{M.~Balamuralikrishna} created the \textbf{Ganapati} raga, which uses only \textbf{three swaras: Sa, Ga and Pa}. It is used in the song ``Gam Ganapatim''.
+  \item The great musician \textbf{M.~Balamuralikrishna} created the \textbf{Ganapati} raga, which uses only \textbf{three swaras: Sa, Ga and Pa}. It is used in the song ``Gam Ganapatim''.
 \end{itemize}
 
 \Needspace{5\baselineskip}
@@ -1696,7 +1745,7 @@ This section explains how music is linked to health, why we chose only Ga, Pa an
 \Needspace{5\baselineskip}
 \textbf{How this applies to BreathNote}
 \begin{itemize}
-  \item BreathNote uses the \textbf{same three swaras}, Sa, Ga and Pa: Ga and Pa are played directly, and Sa is played in the upper octave (\Sah), while the middle Sa is the reference pitch. Our note set is therefore a real, accepted Carnatic note set, not a random choice.
+  \item BreathNote uses the \textbf{same three swaras}, Sa, Ga and Pa: Ga and Pa are played directly, and Sa is played in the upper octave (\Sah), while the middle Sa is the reference pitch. Our note set is therefore a real, accepted musical note set, not a random choice.
   \item \textbf{One clear note for each ball:} because there are only a few notes, each ball has its own distinct note (Ga, Pa and \Sah). Any patient, even without musical training, can clearly hear when they move from one level to the next.
   \item \textbf{Always consonant:} since Sa, Ga and Pa never clash, every sound in the exercise, from a single note to the full chord, is pleasant and calm.
   \item \textbf{Variety from movement, not from more notes:} just as in the Ganapati raga, our music gets its richness from how the notes are joined: the smooth glide from Ga to Pa to \Sah, the holding of each note and the building harmony.
@@ -1706,7 +1755,7 @@ This section explains how music is linked to health, why we chose only Ga, Pa an
 \Needspace{5\baselineskip}
 \textbf{How this helps the patient}
 \begin{itemize}
-  \item The patient hears a \textbf{proper, pleasant piece of Indian music}, even though only three notes are used.
+  \item The patient hears a \textbf{proper, pleasant piece of music}, even though only three notes are used.
   \item The clear, simple sound makes it easy to understand their own progress just by listening.
 \end{itemize}
 
@@ -1750,6 +1799,24 @@ When a ball reaches the top, we \emph{keep its note sounding} instead of replaci
   \item \textbf{More pleasant and calming.} Consonant chords whose notes belong to one harmonic series are preferred by listeners and processed cleanly by the brain. Pleasant, consonant sound activates reward and emotion areas and lowers stress \cite{dewitte}. A full consonant chord sounds warm and peaceful, which helps anxious or uncomfortable patients relax.
   \item \textbf{It rewards holding the breath.} The chord stays complete only while the breath is held at the top. If the effort drops, the top notes fade and the chord breaks. The patient hears immediately when the breath weakens, so they learn to keep the breath steady. Because the full harmony sounds so pleasant and consonant, the patient naturally wants to keep hearing it, so when the sound starts to drop, they \textbf{try to hold the breath longer} to keep the harmony going. This is exactly the \emph{sustained} deep breath that prevents lung collapse.
 \end{enumerate}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  nb/.style={rounded corners=2pt, minimum width=1.9cm, minimum height=0.65cm, font=\small\bfseries},
+  ga/.style={nb, fill=green!45}, pa/.style={nb, fill=cyan!35}, sa/.style={nb, fill=orange!45}]
+  \node[ga] (g1) at (0,0) {Ga};
+  \node[ga] (g2) at (3.4,0) {Ga};  \node[pa] at (3.4,0.75) {Pa};
+  \node[ga] (g3) at (6.8,0) {Ga};  \node[pa] at (6.8,0.75) {Pa};  \node[sa] at (6.8,1.5) {\Sah};
+  \draw[-Stealth, gray, line width=0.6pt] (1.1,0.75) -- (2.3,0.75);
+  \draw[-Stealth, gray, line width=0.6pt] (4.5,0.75) -- (5.7,0.75);
+  \node[below=4pt of g1, align=center, font=\small] {\textbf{Ball 1}\\ Ga};
+  \node[below=4pt of g2, align=center, font=\small] {\textbf{Ball 2}\\ Ga\,+\,Pa};
+  \node[below=4pt of g3, align=center, font=\small] {\textbf{Ball 3}\\ Full chord};
+\end{tikzpicture}
+\caption{The chord grows with the breath. With single notes, each new note would erase the last one. With harmony, every goal that is reached stays audible, just like the real balls that stay up.}
+\label{fig:chordgrow}
+\end{figure}
 
 \Needspace{9\baselineskip}
 \subsection{Active participation: like the body tanpura}
@@ -1812,7 +1879,7 @@ The video shows the complete system working on live breath: the sensor in the sp
 \section{Testing and Results}
 \label{sec:testing}
 
-We tested every part on its own, then the whole system together, using real breathing only (no simulated data).
+We tested every part on its own, then the whole system together, using real breathing only (no simulated data). We also ran a listening survey to check how other people rate the music (Section~\ref{sec:survey}).
 
 \subsection{What we tested}
 
@@ -1872,11 +1939,69 @@ We grouped our tests into five areas. For each test we describe what we did and 
   \item The music follows the balls smoothly with no audible delay; the harmony sounds smooth after the tuning and tone changes.
   \item Invalid data is always rejected, and every saved session comes from real breathing.
   \item In our own use, the music made the exercise noticeably more engaging: we wanted to ``complete the chord'' on each breath and held our breath longer to keep it sounding.
+  \item In a listening survey, most of the 27 participants rated Ga, Ga\,+\,Pa and Ga\,+\,Pa\,+\,\Sah{} as harmonious, and the full chord received the highest ratings (Section~\ref{sec:survey}).
 \end{itemize}
+
+\subsection{Harmony listening survey}
+\label{sec:survey}
+
+\textbf{Aim.} All our earlier music tests were done by our own team. We wanted to check that the swaras and chords BreathNote plays also sound pleasant and harmonious to other listeners. This is important, because the patient will hear these sounds more than 100 times a day. If the sound is not pleasant, it will not motivate the patient.
+
+\textbf{Method.} 27 participants took part in the survey. So that they could hear exactly the sounds that BreathNote plays, we added a \textbf{temporary slider} to the BreathNote website. Moving the slider upwards does the same job as a breath getting stronger. Each participant slid it from \textbf{Ga}, to \textbf{Ga\,+\,Pa}, and then to the full chord \textbf{Ga\,+\,Pa\,+\,\Sah}. These are the same three sounds a patient hears as the first, second and third balls rise. After listening, each participant rated each of the three sounds on a scale from 1 to 5, where \textbf{1 means ``not harmonious''} and \textbf{5 means ``very harmonious''}. Because the sounds were played with the slider, nobody had to breathe through the device, so the hygiene problem with our single mouthpiece did not apply.
+
+\textbf{Results.} Table~\ref{tab:survey} shows how many participants gave each rating, and Figure~\ref{fig:survey} shows the same results as a bar chart.
+
+\begin{table}[H]
+\centering
+\caption{Harmony ratings given by the 27 participants (number of participants for each rating).}
+\label{tab:survey}
+\small
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+\textbf{Sound} & \textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5} & \textbf{Rated 4 or 5} & \textbf{Average} \\
+\midrule
+Ga                   & 0 & 2 & 6 & 10 & 9  & 19 (70\%) & 3.96 \\
+Ga\,+\,Pa            & 0 & 1 & 4 & 10 & 12 & 22 (81\%) & 4.22 \\
+Ga\,+\,Pa\,+\,\Sah   & 1 & 0 & 3 & 8  & 15 & 23 (85\%) & 4.33 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  ybar, bar width=10pt, width=0.92\linewidth, height=6.4cm,
+  ymin=0, ymax=17, ytick={0,4,8,12,16},
+  ylabel={Number of participants},
+  xlabel={Harmony rating (1 = not harmonious, 5 = very harmonious)},
+  symbolic x coords={1,2,3,4,5}, xtick=data, enlarge x limits=0.15,
+  nodes near coords, nodes near coords style={font=\scriptsize},
+  axis lines*=left, ymajorgrids, grid style={gray!25},
+  legend style={at={(0.5,1.04)}, anchor=south, draw=none, font=\small, legend columns=3,
+                /tikz/every even column/.append style={column sep=10pt}},
+  legend cell align=left]
+\addplot[fill=green!60!black, draw=none]  coordinates {(1,0) (2,2) (3,6) (4,10) (5,9)};
+\addplot[fill=cyan!75!blue, draw=none]    coordinates {(1,0) (2,1) (3,4) (4,10) (5,12)};
+\addplot[fill=orange!75!yellow, draw=none] coordinates {(1,1) (2,0) (3,3) (4,8) (5,15)};
+\legend{Ga, Ga\,+\,Pa, Ga\,+\,Pa\,+\,\Sah}
+\end{axis}
+\end{tikzpicture}
+\caption{Harmony ratings given by 27 participants for Ga, Ga\,+\,Pa and Ga\,+\,Pa\,+\,\Sah. The fuller the chord, the more people rated it ``very harmonious''.}
+\label{fig:survey}
+\end{figure}
+
+\textbf{Observations.} Most participants found all three sounds harmonious. 70\% rated Ga as 4 or 5, 81\% rated Ga\,+\,Pa as 4 or 5, and 85\% rated the full chord as 4 or 5. This confirms that the swaras we chose, tuned exactly from Sa, sound pleasant to other listeners and not only to our team.
+
+The ratings also became higher as more notes were added. The number of ``very harmonious'' ratings grew from 9 for Ga, to 12 for Ga\,+\,Pa, to 15 for the full chord, and the average rating rose from 3.96 to 4.22 to 4.33. The full chord, which is the patient's final reward for a deep breath, was liked the most. This supports our decision to build the harmony step by step instead of playing single notes one after another (Section~\ref{sec:whyharmony}).
+
+Very few low ratings were given: only 4 of the 81 ratings were 1 or 2. Ga alone received the most neutral ratings (6 participants gave it a 3). This fits our reasoning that a single note carries less feeling than a chord, and it shows why the music does not stop at one note.
+
+\textbf{Limitations of the survey.} The group was small, and the listeners were not patients. They also heard the sounds by moving a slider, not by breathing through the spirometer. A larger survey with patients, done during real breathing exercises, is needed to confirm these results.
 
 \subsection{Limitations of testing}
 \begin{itemize}
-  \item Testing was done by our team (healthy young adults), not by patients. Patient testing needs a hospital partner and ethics approval.
+  \item The breathing tests were done only by our team (healthy young adults), not by patients; other participants took part only in the listening survey. Patient testing needs a hospital partner and ethics approval.
   \item The pressure-to-ball calibration is approximate; it has not been checked against a laboratory reference (manometer or flow meter).
   \item The benefit of the music on adherence has not yet been measured in a controlled study.
 \end{itemize}
@@ -1884,9 +2009,9 @@ We grouped our tests into five areas. For each test we describe what we did and 
 
 \Needspace{8\baselineskip}
 \noindent\fcolorbox{red!75!black}{red!6}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
-\textbf{\textcolor{red!75!black}{Why we did not run a user survey}}\\[3pt]
-We did not test BreathNote with our classmates or other participants, and we did not run a user survey. The reason is \textbf{hygiene}: our prototype has only \textbf{one mouthpiece}, and mouthpieces are not available separately for this device. Several people must never breathe through the same mouthpiece, so it was not safe to let many participants use it.\\[3pt]
-In future, when we have \textbf{multiple devices or separate mouthpieces for each person}, we will test BreathNote with classmates and other participants and collect their feedback through a survey.}}
+\textbf{\textcolor{red!75!black}{Why we did not run a breathing test with other participants}}\\[3pt]
+Apart from the listening survey described above, we did not let our classmates or other participants breathe through BreathNote, and we did not collect their feedback on using the device. The reason is \textbf{hygiene}: our prototype has only \textbf{one mouthpiece}, and mouthpieces for this device are not sold separately. Several people must never breathe through the same mouthpiece, so it was not safe to let many participants use it.\\[3pt]
+In future, when we have \textbf{more devices or a separate mouthpiece for each person}, we will test the full breathing exercise with classmates and other participants and collect their feedback through a survey.}}
 
 % =====================================================================
 \section{Idea Submission: Seva First Innovation Challenge}
@@ -1907,7 +2032,7 @@ Status             & Submitted (5 November 2026) \\
 Theme              & Swasth \& Samavesh Bharat (Healthy and Inclusive India) \\
 Sub-theme          & Healthcare Innovation (health and technology) \\
 Track              & Track 1: Product / Technology Solution \\
-Idea title         & BreathNote: A Smart Incentive Spirometer with Breath-Driven Carnatic Music Feedback \\
+Idea title         & BreathNote: A Smart Incentive Spirometer with Breath-Driven Music Feedback \\
 Team               & Ande Karthik, Kalluri Roshan Lal, Pasumarthy Deepak (4th year) \\
 Faculty coordinator& Dr.\ Chiranjeevi Yarra, Assistant Professor, IIIT Hyderabad \\
 Attachments        & Concept proposal (PDF) and video demo \\
@@ -1963,23 +2088,61 @@ The submission had three parts:
 \label{sec:litreview}
 
 \subsection{Analysis of Music-Based Medical and Therapeutic Devices}
-Music is increasingly being integrated into medical and therapeutic devices to improve patient motivation, emotional well-being and treatment experiences. Research shows that music can stimulate the brain's reward system, release dopamine, reduce stress and promote relaxation. Several medical devices demonstrate these benefits: \textbf{Lenire}, which uses synchronised sound and electrical stimulation for tinnitus treatment; \textbf{MedRhythms}, which uses rhythmic music to improve walking and coordination in stroke and Parkinson's patients; and the \textbf{Pacifier Activated Lullaby (PAL)}, which uses music as a reward to improve feeding skills in premature infants. Similarly, \textbf{Sensate} combines calming audio with vibrations to support relaxation and stress management.
+Music is increasingly being integrated into medical and therapeutic devices to improve patient motivation, emotional well-being and treatment experiences. Research shows that music can stimulate the brain's reward system, release dopamine, reduce stress and promote relaxation. Several medical devices demonstrate these benefits: \textbf{Lenire}, which uses synchronised sound and electrical stimulation for tinnitus treatment; \textbf{MedRhythms}, which uses rhythmic music to improve walking and coordination in stroke and Parkinson's patients; and the \textbf{Pacifier Activated Lullaby (PAL)}, which uses music as a reward to improve feeding skills in premature infants. Similarly, \textbf{Sensate} combines calming audio with vibrations to support relaxation and stress management. Table~\ref{tab:musicdevices} summarises how each device uses music and what outcomes have been reported.
 
-These studies show that music can be more than entertainment: it can act as an effective tool for therapeutic support and patient engagement. Music provides rhythmic guidance, immediate feedback and positive reinforcement, encouraging patients to repeat exercises and remain motivated throughout rehabilitation. Research on Carnatic and Hindustani music also highlights the potential of different ragas to promote relaxation and emotional well-being. These findings support the integration of Carnatic music into our Smart Incentive Spirometer, where music responds to the patient's breathing performance, encourages regular breathing exercises and makes respiratory rehabilitation more engaging and enjoyable.
+\begin{table}[H]
+\centering
+\caption{How existing medical and therapeutic devices use music.}
+\label{tab:musicdevices}
+\footnotesize
+\renewcommand{\arraystretch}{1.1}
+\begin{tabularx}{\linewidth}{@{}P{1.9cm} P{2.5cm} L P{3.4cm}@{}}
+\toprule
+\textbf{Device} & \textbf{Condition} & \textbf{How music is used} & \textbf{Reported outcome} \\
+\midrule
+Lenire & Chronic tinnitus & Personalised tones synchronised with mild electrical stimulation of the tongue & Reduced tinnitus symptoms \\
+MedRhythms & Walking after stroke; Parkinson's disease & Shoe sensors measure walking, and an app adapts the beat of the music in real time & Faster walking after stroke; more daily activity in Parkinson's disease \\
+PAL (Pacifier Activated Lullaby) & Feeding in premature babies (NICU) & A pressure sensor in the pacifier; a lullaby plays only while sucking is strong enough & Faster development of feeding skills; shorter hospital stay \\
+Sensate & Stress, anxiety, sleep & Low-frequency chest vibration synchronised with calming audio & Lower stress, better sleep, faster relaxation \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Why music works.} Our review found three main reasons why music works inside these devices. First, it activates the brain's \textbf{reward system} and releases dopamine. Second, it lowers \textbf{stress hormones} such as cortisol and adrenaline. Third, it acts on the body's automatic (\textbf{autonomic}) nervous system: it can slow breathing and lower heart rate and blood pressure.
+
+These studies show that music can be more than entertainment: it can act as an effective tool for therapeutic support and patient engagement. Music provides rhythmic guidance, immediate feedback and positive reinforcement, encouraging patients to repeat exercises and remain motivated throughout rehabilitation. Research on ragas also highlights the potential of different ragas to promote relaxation and emotional well-being. These findings support the integration of music into our Smart Incentive Spirometer, where music responds to the patient's breathing performance, encourages regular breathing exercises and makes respiratory rehabilitation more engaging and enjoyable.
+
+\textbf{The PAL and BreathNote work on the same principle: a pressure sensor decides when the music plays.} In the PAL, a pressure sensor in the pacifier detects the baby's sucking. When the sucking is strong enough, a soothing lullaby plays immediately, and when the sucking weakens or stops, the music stops. In BreathNote, the HX710B sensor in the tube measures the breath pressure. As the pressure crosses the three ball levels (1.5, 2.5 and 3.5\,kPa), the sound grows from noise to Ga, then Ga\,+\,Pa, then Ga\,+\,Pa\,+\,\Sah. When the breath weakens, the notes fade in reverse. The PAL has already shown that this kind of pressure-controlled musical reward works in a real clinical setting.
 
 \textbf{Detailed literature review:} \href{https://drive.google.com/file/d/1a6XYcWLQLeY2KC7Uo1gW1rZAXS7IFT5h/view?usp=sharing}{open on Google Drive}
 
 \subsection{Effect of Music on Repetitive Actions and Its Application in Respiratory Rehabilitation}
 Repetitive activities can lead to boredom, reduced attention, mental fatigue and loss of motivation over time. This is a major challenge in respiratory rehabilitation, where patients must perform incentive spirometry exercises several times a day. Although these exercises help maintain lung expansion, their repetitive nature can cause patients to lose interest and skip their sessions. Research suggests that music can help overcome this problem by stimulating brain activity, improving mood, reducing stress and anxiety, and making repetitive activities more enjoyable. It can also promote relaxation by influencing heart rate, breathing patterns and the body's response to stress.
 
-Carnatic music and Raga Therapy offer an interesting approach to improving patient engagement during breathing exercises. Musical elements such as \textbf{Tala} (rhythm), \textbf{Swaras} (notes) and \textbf{Gamakas} (musical variations) can help maintain attention and reduce monotony. Slow rhythms and flowing musical phrases can also encourage controlled breathing and relaxation. Based on these findings, our Smart Incentive Spirometer integrates adaptive Carnatic music with breathing exercises, where the music changes according to the patient's breathing performance. This approach aims to reduce boredom, improve motivation, encourage consistent exercise and make respiratory rehabilitation more engaging.
+Music and raga therapy offer an interesting approach to improving patient engagement during breathing exercises. Musical elements such as \textbf{Tala} (rhythm), \textbf{Swaras} (notes) and \textbf{Gamakas} (musical variations) can help maintain attention and reduce monotony. Slow rhythms and flowing musical phrases can also encourage controlled breathing and relaxation. Based on these findings, our Smart Incentive Spirometer integrates adaptive music with breathing exercises, where the music changes according to the patient's breathing performance. This approach aims to reduce boredom, improve motivation, encourage consistent exercise and make respiratory rehabilitation more engaging.
+
+The review explains why patients stop using the incentive spirometer. They must take the same breath 5 to 10 times every waking hour. Boredom sets in, dopamine and motivation fall, and patients skip or stop the exercise. To find a solution, the review drew on the psychology of repetitive work, neuroscience and music therapy. Its key findings, and where BreathNote uses them, are:
+\begin{itemize}
+  \item \textbf{Music beats boredom}, because it engages attention, memory and emotion at the same time. In BreathNote, each of the three balls unlocks a new swara, so every effort level sounds different.
+  \item \textbf{Music calms the body}: it lowers cortisol and heart rate and raises heart-rate variability.
+  \item \textbf{Gamakas hold attention}, because sliding notes keep the brain from tuning out. In BreathNote, the pitch glides smoothly from Ga to Pa to \Sah.
+\end{itemize}
+The review first proposed four raga levels based on the volume of air breathed in (in mL). BreathNote measures pressure, not volume, so the final design uses three pressure levels instead.
 
 \textbf{Detailed literature review:} \href{https://drive.google.com/file/d/1lcXps6f7-bh9NBYqo6oUohZf7O_6DQMv/view?usp=sharing}{open on Google Drive}
 
 \subsection{Integration of Music into Medical and Therapeutic Devices}
 Music is increasingly being integrated into medical and therapeutic devices to improve patient engagement, motivation and rehabilitation outcomes. In neurorehabilitation, devices such as \textbf{MusicGlove} use sensors and music-based activities to encourage repetitive hand movements and improve motor recovery. Similarly, \textbf{rhythmic auditory stimulation} helps patients with stroke and Parkinson's disease improve walking speed, balance and coordination. Music is also used in physiotherapy through interactive exercise systems such as \textbf{FitMi}, where motion sensors and musical feedback make exercises more enjoyable. In addition, music-based interventions are used in pain management, stress reduction, cognitive rehabilitation and mental health support.
 
-These applications show how music, combined with sensors and real-time feedback, can make medical treatments more interactive and effective. Modern therapeutic devices use sensors such as pressure, motion, EEG, heart rate, EMG and respiratory flow sensors to monitor patient activity and provide appropriate feedback. Music can encourage patients to continue exercises, reduce boredom, improve mood and support consistent participation in rehabilitation. These findings provide a foundation for our Smart Incentive Spirometer, which combines breathing performance monitoring with adaptive Carnatic music to provide real-time audio feedback and make respiratory exercises more engaging and motivating.
+These applications show how music, combined with sensors and real-time feedback, can make medical treatments more interactive and effective. Modern therapeutic devices use sensors such as pressure, motion, EEG, heart rate, EMG and respiratory flow sensors to monitor patient activity and provide appropriate feedback. Music can encourage patients to continue exercises, reduce boredom, improve mood and support consistent participation in rehabilitation. These findings provide a foundation for our Smart Incentive Spirometer, which combines breathing performance monitoring with adaptive music to provide real-time audio feedback and make respiratory exercises more engaging and motivating.
+
+The review grouped music-based therapy into four areas: \textbf{motor recovery} (MusicGlove, walking to a beat), \textbf{physiotherapy} (FitMi exergames), \textbf{pain and stress} (raga-based music, EEG headbands) and \textbf{mental health} (attention, memory and mood). Across all these devices, it found one common model: \emph{a sensor detects the patient's action, the music responds instantly, and so the patient practises more}. Its key findings were:
+\begin{itemize}
+  \item \textbf{Music beats monotony}, so patients keep practising every day.
+  \item \textbf{Games raise effort}, because the exercise feels like play.
+  \item \textbf{Sensors close the loop}, because real-time feedback tells patients how they are doing.
+\end{itemize}
+BreathNote applies the same loop to incentive spirometry. The breath goes into the spirometer, the HX710B sensor reads the pressure, the Arduino and web app map the pressure to the balls, and the breath plays Ga, Pa and \Sah. BreathNote also goes beyond simple sound effects: each ball adds a swara, building a chord.
 
 \textbf{Detailed literature review:} \href{https://drive.google.com/file/d/1YBXndtCKjFerO3c2p_Vs28XbYyug1_ph/view?usp=sharing}{open on Google Drive}
 
@@ -1987,6 +2150,10 @@ These applications show how music, combined with sensors and real-time feedback,
 This study by Bhandari et al.\ \cite{bhandari} combined \textbf{breathing biofeedback with music}. A chest strap measured the user's breathing rate. If the user breathed faster than a slow target rate (about 8 breaths per minute), white noise was mixed into the music they were listening to; if they breathed slowly and deeply, the music played clean. The method was tested with 28 people during a driving simulator task, where the eyes are busy and visual feedback cannot be used.
 
 Both forms of biofeedback (music and plain sound) slowed breathing to about 6--7 breaths per minute and increased heart-rate variability, a sign of relaxation, by about 30\%. Music alone, without biofeedback, had \textbf{no effect} on breathing. The music-biofeedback group also showed the largest drop in stress, reported a better mood, and all 7 of its users said they would use the app. These findings directly support BreathNote: music works best when it \textbf{responds to the user's breath}. Like this study, BreathNote uses noise for weak effort and clear music for good breathing, and the feedback can be followed just by listening.
+
+\textbf{How the study was designed.} The study used a 2\,$\times$\,2 design: music or no music, combined with biofeedback or no biofeedback. The target of 8 breaths per minute was chosen because it is close to the 6 breaths per minute of ``resonance breathing'', which gives the highest heart-rate variability, but it is easier for beginners. With biofeedback, breathing slowed from about 20 to about 6--7 breaths per minute, even while driving.
+
+\textbf{One important difference from BreathNote.} The paper feeds back the \emph{breathing rate} to help people relax. BreathNote feeds back the \emph{inhalation pressure} to encourage deep breaths.
 
 \textbf{Detailed literature review:} \href{https://drive.google.com/file/d/1iFs1RzvyBO_vjB4TUaPNZYcCvI5kTvV9/view?usp=sharing}{open on Google Drive}
 
@@ -2016,6 +2183,30 @@ We thank Saroja Ma'am for weekly guidance throughout the project and for help wi
 \bibitem{dewitte} M.~de~Witte, A.~Spruit, S.~van~Hooren, X.~Moonen and G.-J.~Stams. Effects of music interventions on stress-related outcomes: a systematic review and two meta-analyses. \textit{Health Psychology Review} 14(2):294--324, 2020.
 
 \bibitem{bhandari} R.~Bhandari, A.~Parnandi, E.~Shipp, B.~Ahmed and R.~Gutierrez-Osuna. Music-based respiratory biofeedback in visually-demanding tasks. \textit{Proc.\ New Interfaces for Musical Expression (NIME)}, 2015.
+
+\bibitem{grabber} B.~Grabber. \textit{Incentive spirometer and musical instrument.} US Patent 9,792,831~B2, 2017.
+
+\bibitem{jamboxx} My Music Machines Inc. \textit{Effectiveness of the Jamboxx Respiratory Therapy Device}, Studies 1--3. ClinicalTrials.gov NCT03533400 (withdrawn), NCT03522480 (withdrawn) and NCT03547349 (terminated).
+
+\bibitem{burns} M.~L.~Burns, A.~Sinha, A.~Hoffmann, Z.~Wu, T.~Medina, A.~Retsky, D.~Chesney, S.~Kheterpal and N.~Shah. Development and testing of a data capture device for use with clinical incentive spirometers: testing and usability study. \textit{JMIR Biomedical Engineering} 8:e46653, 2023.
+
+\bibitem{zephyrx} \textit{A Randomized Control Trial of ZEPHYRx Gamified Incentive Spirometry Compared to Traditional Spirometry.} ClinicalTrials.gov NCT04429009.
+
+\bibitem{fizzyo} E.~Raywood et al. Protocol for Project Fizzyo, an analytic longitudinal observational cohort study of physiotherapy for children and young people with cystic fibrosis, with interrupted time-series design. \textit{BMJ Open} 10:e039587, 2020.
+
+\bibitem{haas} F.~Haas, S.~Distenfeld and K.~Axen. Effects of perceived musical rhythm on respiratory pattern. \textit{Journal of Applied Physiology} 61(3):1185--1191, 1986.
+
+\bibitem{bernardi} L.~Bernardi, C.~Porta and P.~Sleight. Cardiovascular, cerebrovascular, and respiratory changes induced by different types of music in musicians and non-musicians: the importance of silence. \textit{Heart} 92(4):445--452, 2006.
+
+\bibitem{mahtani} K.~R.~Mahtani, D.~Nunan and C.~J.~Heneghan. Device-guided breathing exercises in the control of human blood pressure: systematic review and meta-analysis. \textit{Journal of Hypertension} 30(5):852--860, 2012.
+
+\bibitem{mcnamara} R.~J.~McNamara, C.~Epsley, E.~Coren and Z.~J.~McKeough. Singing for adults with chronic obstructive pulmonary disease (COPD). \textit{Cochrane Database of Systematic Reviews} 2017, Issue 12, CD012296.
+
+\bibitem{alexander} J.~L.~Alexander and C.~L.~Wagner. Is harmonica playing an effective adjunct therapy to pulmonary rehabilitation? \textit{Rehabilitation Nursing} 37(4):207--212, 2012.
+
+\bibitem{hart} M.~K.~Hart, E.~Stewardson, A.~K.~Jamil, K.~M.~Tecson and M.~W.~Millard. Usefulness of harmonica playing to improve outcomes in patients with chronic obstructive pulmonary disease. \textit{Proceedings (Baylor University Medical Center)} 33(2):178--182, 2020.
+
+\bibitem{chlan} L.~L.~Chlan et al. Effects of patient-directed music intervention on anxiety and sedative exposure in critically ill patients receiving mechanical ventilatory support: a randomized clinical trial. \textit{JAMA} 309(22):2335--2344, 2013.
 
 \bibitem{salimpoor} V.~N.~Salimpoor, M.~Benovoy, K.~Larcher, A.~Dagher and R.~J.~Zatorre. Anatomically distinct dopamine release during anticipation and experience of peak emotion to music. \textit{Nature Neuroscience} 14(2):257--262, 2011.
 
